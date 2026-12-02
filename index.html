@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="en" data-t="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TradeJournal</title>
+<style>
+:root{--bg:#f1f4f8;--c:#fff;--t:#0f172a;--m:#64748b;--b:#e2e8f0;--g:#10b981;--r:#ef4444;--i:#f1f5f9}
+[data-t=dark]{--bg:#0b0d10;--c:#14181d;--t:#e5e7eb;--m:#8b94a3;--b:#252b33;--i:#1c2128}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--t)}
+aside{position:fixed;inset:0 auto 0 0;width:230px;background:var(--c);border-right:1px solid var(--b);padding:14px;display:flex;flex-direction:column;gap:2px;overflow:auto;z-index:20;transition:.2s}
+aside a{padding:9px 12px;border-radius:8px;color:var(--m);cursor:pointer}aside a.on{background:#10b98122;color:var(--g);font-weight:600}
+.lg{font-weight:700;font-size:17px;padding:6px 8px 14px}main{margin-left:230px;padding:24px 32px;max-width:none}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:16px;margin-bottom:16px}.card h3{margin:0 0 12px;font-size:15px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.k{margin:0}.k small{color:var(--m);text-transform:uppercase;font-size:11px;letter-spacing:.04em}.k div{font-size:21px;font-weight:700;margin-top:4px}
+.g{color:var(--g)}.r{color:var(--r)}.m{color:var(--m)}h1{margin:0 0 2px;font-size:24px}
+input,select,textarea,button{font:inherit;color:var(--t);background:var(--i);border:1px solid var(--b);border-radius:8px;padding:9px 10px;width:100%}
+button{width:auto;cursor:pointer}.pri{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}.dng{color:var(--r);cursor:pointer}
+label.f{display:flex;flex-direction:column;gap:4px}label.f span{font-size:12px;color:var(--m)}.chk{display:flex;gap:8px;align-items:center}.chk input{width:auto}input[type=range]{padding:0}
+table{width:100%;border-collapse:collapse}th{font-size:11px;color:var(--m);text-align:left;text-transform:uppercase}td,th{padding:9px 8px;border-bottom:1px solid var(--b);white-space:nowrap}tr.cl{cursor:pointer}tr.cl:hover{background:var(--i)}.tw{overflow-x:auto}
+.pill{padding:2px 9px;border-radius:99px;font-size:12px;background:var(--i)}.pill.Win{background:#10b98126;color:var(--g)}.pill.Loss{background:#ef444426;color:var(--r)}
+.dz{border:2px dashed var(--b);border-radius:12px;padding:26px;text-align:center;color:var(--m);cursor:pointer;margin-top:10px}.dz.ov{border-color:var(--g)}
+.th{width:120px;height:80px;object-fit:cover;border-radius:8px;cursor:zoom-in}.th.big{width:min(100%,560px);height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--i)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cd{min-height:62px;border-radius:8px;background:var(--i);padding:6px;cursor:pointer;font-size:12px;border:1px solid transparent}.cd.w{background:#10b98133}.cd.l{background:#ef444433}.cd.sel{border-color:var(--g)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}.hd{margin-bottom:16px}.sp{margin-bottom:12px}
+#mb{display:none;margin-bottom:10px}#lb{position:fixed;inset:0;background:#000;display:none;place-items:center;z-index:50}#lb img{width:100vw;height:100vh;object-fit:contain}
+@media(max-width:860px){.eg{grid-template-columns:1fr}aside{transform:translateX(-100%)}aside.o{transform:none}main{margin:0;padding:14px}#mb{display:block}.cd{min-height:46px}}
+.ci{padding:10px 12px;border:1px solid var(--b);border-radius:8px;margin-bottom:6px;cursor:pointer;background:var(--i)}.ci.dn{opacity:.55;text-decoration:line-through}.ci.sel{border-color:var(--g)}.eg{display:grid;grid-template-columns:270px 1fr;gap:16px;align-items:start}
+.edp{--ep:#7c5cfc;--epl:#f1edff;--epk:#fdeeee;--epb:#e7e5f0}
+[data-t=dark] .edp{--epl:#241e3d;--epk:#2c1a1e;--epb:var(--b)}
+.edp .sh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--m);font-weight:600;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.edp .ri{display:flex;gap:12px;align-items:center;padding:7px 4px;cursor:pointer}
+.edp .nb{width:22px;height:22px;border-radius:50%;background:var(--epl);color:var(--ep);font-size:11px;font-weight:600;display:grid;place-items:center;flex:none}
+.edp .bx{width:17px;height:17px;border:1.5px solid #c4c4d4;border-radius:4px;display:grid;place-items:center;font-size:11px;flex:none;color:#fff}
+.edp .ri.dn span:last-child{opacity:.55;text-decoration:line-through}
+.edp .ri.dn .nb,.edp .ri.dn .bx{background:var(--ep);border-color:var(--ep);color:#fff}
+.edp .pl{display:flex;gap:10px;align-items:center;padding:10px;border-radius:10px;cursor:pointer}.edp .pl.sel{background:var(--epl)}
+.edp .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.edp .ab{background:var(--ep);color:#fff;border-radius:99px;padding:1px 10px;font-size:11px;margin-left:auto}
+.edp .abar{background:var(--epl);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.edp .sw{width:38px;height:22px;border-radius:99px;background:#c9c9d8;position:relative;cursor:pointer;flex:none}.edp .sw:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}.edp .sw.on{background:var(--ep)}.edp .sw.on:after{left:19px}
+.edp .pb{background:var(--c);border:1px solid var(--ep);color:var(--ep);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer}
+.edp .pc2{border-radius:12px;padding:16px;margin-bottom:12px}.edp .pc2 small{color:var(--m);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.edp .st{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin-top:10px}.edp .st b{font-size:17px;display:block}.edp .st i{font-style:normal;font-size:11px;color:var(--m)}
+.edp .fr{background:#fff;border:1px solid var(--epb);border-radius:10px;padding:6px;margin-top:4px}.edp .fr img.th{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;display:block}
+.edp .two{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+@media(max-width:1100px){.edp .two{grid-template-columns:1fr}}
+
+</style></head><body>
+<aside id="nav"></aside><main><button id="mb" data-x="menu">☰ Menu</button><div id="v"></div></main><div id="lb" data-x="lb"><img><b style="position:fixed;top:12px;right:22px;color:#fff;font-size:30px;cursor:pointer;text-shadow:0 0 6px #000">✕</b></div><input id="imp" type="file" accept=".json" hidden><input id="fi" type="file" accept="image/*" multiple hidden>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+// ===== CLOUD SYNC: paste your Supabase values between the quotes (leave empty to use this browser only) =====
+const SB_URL='',SB_KEY='';
+const $=s=>document.querySelector(s);
+let S;const dbp=new Promise((res,rej)=>{const q=indexedDB.open('tj',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+const lsSave=()=>{try{localStorage.tj=JSON.stringify(S)}catch{alert('Storage full. Export a backup.')}};
+const saveLocal=()=>dbp.then(db=>{const tx=db.transaction('s','readwrite');tx.objectStore('s').put(S,'S');tx.onabort=()=>alert('Could not save (storage full?). Export a backup.')}).catch(lsSave);
+let sb,user,SM='',T,busy;const save=()=>{saveLocal();clearTimeout(T);T=setTimeout(sync,2500)};
+async function load(){let v,m;try{const db=await dbp;v=await new Promise(r=>{const q=db.transaction('s').objectStore('s').get('S');q.onsuccess=()=>r(q.result);q.onerror=()=>r()})}catch{}
+if(!v)try{v=JSON.parse(localStorage.tj);m=1}catch{}
+S=v||{};S.trades??=[];S.strats??=[];S.plan??={};S.les??=[];S.set??={theme:'dark',cur:'$',bal:''};navigator.storage?.persist?.();if(m)save()}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=(n,d=2)=>isFinite(n)?(+n).toFixed(d):'0',money=n=>(n<0?'-':'')+S.set.cur+Math.abs(n).toFixed(2),cls=n=>n>0?'g':n<0?'r':'',pfv=n=>n===Infinity?'∞':f(n);
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const head=(t,s,r='')=>`<div class="row hd"><div><h1>${t}</h1><span class=m>${s}</span></div>${r}</div>`;
+const card=(t,h)=>`<div class=card>${t?`<h3>${t}</h3>`:''}${h}</div>`,k=(l,v,c='')=>`<div class="card k"><small>${l}</small><div class="${c}">${v}</div></div>`;
+const empty=()=>card('No trades yet','<p class=m>Add your first trade and every statistic will appear here.</p><button class=pri data-go=add>Add trade</button>');
+const MK=['Forex','Crypto','Stocks','Futures','Indices'],TFS=['1m','5m','15m','30m','1h','4h','Daily','Weekly'],SS=['Asian','London','New York','London/NY overlap','Other'],CATS=['Before Entry','Entry','During Trade','Exit','Annotated Chart','Other'];
+let CAT=CATS;
+const TXT=[['why','Why am I taking this trade?'],['analysis','Market analysis'],['cond','Market condition'],['confirm','Entry confirmation'],['slr','Stop loss reason'],['tpr','Target reason'],['inval','Trade invalidation'],['exp','Expected outcome']];
+const FL=[['fomo','FOMO'],['revenge','Revenge trade'],['over','Overtrading'],['movedsl','Moved stop loss'],['early','Closed early'],['broke','Broke rules']];
+const SF=[['name','Strategy name','text'],['desc','Description','area'],['cond','Market conditions','area'],['tf','Timeframes','text'],['ind','Indicators used','text'],['entry','Entry rules','area'],['exit','Exit rules','area'],['slr','Stop loss rules','area'],['tpr','Take profit rules','area'],['risk','Risk management rules','area'],['str','Strengths','area'],['weak','Weaknesses','area'],['bt','Backtesting notes','area']];
+const PL=[['Trading goals',[['gd','Daily goals'],['gw','Weekly goals'],['gm','Monthly goals'],['gl','Long-term goals']]],['Risk rules',[['rt','Max risk per trade'],['rd','Max daily loss'],['rw','Max weekly loss'],['rn','Max trades per day'],['rc','Max consecutive losses']]],['Trading rules',[['mk','Markets I trade'],['ss','Trading sessions'],['tf','Preferred timeframes'],['su','Setups I trade'],['sa','Setups I avoid']]],['Psychology rules',[['pf','Prevent FOMO'],['pr','Prevent revenge trading'],['po','Prevent overtrading'],['pe','Emotional control']]],['Checklists',[['c1','Pre-trade checklist'],['c2','During-trade checklist'],['c3','Post-trade checklist']]]];
+const LF=[['well','What did I do well?'],['wrong','What did I do wrong?'],['learn','What did I learn?'],['improve','What will I improve?'],['repeat','Repeated mistakes'],['rules','Rules I need to follow'],['review','Weekly / monthly review']];
+function field(k,l,ty,v,o){v??='';let h;
+if(ty=='chk')return`<label class=chk><input type=checkbox name=${k} ${v?'checked':''}> ${l}</label>`;
+if(ty=='area')h=`<textarea name=${k} rows=${o||3}>${esc(v)}</textarea>`;
+else if(ty=='sel')h=`<select name=${k}>${o.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('')}</select>`;
+else if(ty=='range')return`<label class=f><span>${l} <b>${v||5}</b>/10</span><input type=range name=${k} min=1 max=10 value=${v||5}></label>`;
+else h=`<input type=${ty} name=${k} value="${esc(v)}" ${o||''}>`;
+return`<label class=f><span>${l}</span>${h}</label>`}
+const rd=fm=>{const o={};[...fm.elements].forEach(e=>{if(e.name)o[e.name]=e.type=='checkbox'?e.checked:e.value});return o};
+const CRY=/BTC|ETH|SOL|XRP|CRYPTO/;
+const autoMult=(a,mk)=>{a=String(a).toUpperCase();return a=='XAGUSD'?5000:a=='XAUUSD'?100:(mk=='Crypto'||CRY.test(a))?1:mk=='Forex'?100000:1};
+function calc(t){const e=+t.entry||0,x=+t.exit||0,sl=+t.sl||0,tp=+t.tp||0,sz=+t.size||0,m=+t.mult||autoMult(t.asset,t.market),d=t.dir=='Long'?1:-1,bal=+t.bal||0;
+const risk=e&&sl?Math.abs(e-sl)*sz*m:0,reward=e&&tp?Math.abs(tp-e)*sz*m:0,pl=e&&x?(x-e)*d*sz*m:0;
+return{risk,reward,rr:risk?reward/risk:0,pl,pct:bal?pl/bal*100:0,rpct:bal?risk/bal*100:0,R:risk?pl/risk:0,res:Math.abs(pl)<1e-9?'BE':pl>0?'Win':'Loss'}}
+const ps=t=>(+t.conf+ +t.disc+(10-t.fear)+(10-t.greed))/4;
+const sorted=a=>[...a].sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||'')));
+function st(a){a=sorted(a);const w=a.filter(t=>t.res=='Win'),l=a.filter(t=>t.res=='Loss'),sum=x=>x.reduce((s,t)=>s+t.pl,0),gp=sum(w),gl=-sum(l),n=a.length;let eq=0,pk=0,dd=0;a.forEach(t=>{eq+=t.pl;pk=Math.max(pk,eq);dd=Math.max(dd,pk-eq)});
+let s=0,sk='';for(let i=n-1;i>=0;i--){const r=a[i].res;if(r=='BE')continue;if(!sk)sk=r;if(r==sk)s++;else break}
+return{a,n,w:w.length,l:l.length,be:n-w.length-l.length,wr:n?w.length/n*100:0,pl:sum(a),pf:gl?gp/gl:(gp?Infinity:0),aw:w.length?gp/w.length:0,al:l.length?-gl/l.length:0,ex:n?sum(a)/n:0,aR:n?a.reduce((s,t)=>s+t.R,0)/n:0,rr:n?a.reduce((s,t)=>s+t.rr,0)/n:0,dd,sk:s?s+(sk=='Win'?'W':'L'):'–',best:n?Math.max(...a.map(t=>t.pl)):0,worst:n?Math.min(...a.map(t=>t.pl)):0}}
+const grp=(a,fn)=>{const m={};a.forEach(t=>(m[fn(t)]??=[]).push(t));return Object.entries(m)};
+const plBy=(a,fn)=>grp(a,fn).map(([k,v])=>[k,v.reduce((s,t)=>s+t.pl,0)]);
+const wk=t=>{const d=new Date(t.date+'T00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return(d.getMonth()+1)+'/'+d.getDate()};
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function bars(d,h=190){if(!d.length)return'<p class=m>No data yet</p>';const W=600,pos=Math.max(0,...d.map(x=>x[1])),neg=Math.max(0,...d.map(x=>-x[1])),sc=(h-36)/((pos+neg)||1),y0=10+pos*sc,bw=Math.min(60,(W-20)/d.length-8);
+return`<svg viewBox="0 0 ${W} ${h}" width=100%>`+d.map((x,i)=>{const cx=10+(i+.5)*(W-20)/d.length,hh=Math.abs(x[1])*sc;return`<rect x=${cx-bw/2} y=${x[1]>=0?y0-hh:y0} width=${bw} height=${Math.max(hh,1)} rx=3 fill="${x[1]>=0?'var(--g)':'var(--r)'}"><title>${esc(x[0])}: ${f(x[1])}</title></rect><text x=${cx} y=${h-4} text-anchor=middle font-size=11 fill="var(--m)">${esc(String(x[0]).slice(0,10))}</text>`}).join('')+`<line x1=0 x2=${W} y1=${y0} y2=${y0} stroke="var(--b)"/></svg>`}
+function line(v){if(v.length<2)return'<p class=m>Add at least 2 trades to see the curve.</p>';const W=600,h=200,mn=Math.min(0,...v),mx=Math.max(0,...v),sx=i=>10+i*(W-20)/(v.length-1),sy=y=>10+(mx-y)*(h-20)/((mx-mn)||1),p=v.map((y,i)=>sx(i)+','+sy(y)).join(' ');
+return`<svg viewBox="0 0 ${W} ${h}" width=100%><line x1=0 x2=${W} y1=${sy(0)} y2=${sy(0)} stroke="var(--b)"/><polygon points="${sx(0)},${sy(0)} ${p} ${sx(v.length-1)},${sy(0)}" fill="#10b98122"/><polyline points="${p}" fill=none stroke="var(--g)" stroke-width=2.5 /></svg>`}
+function donut(a){const t=a.reduce((s,x)=>s+x[1],0);if(!t)return'<p class=m>No data</p>';let o=0;const C=2*Math.PI*40;
+return`<svg viewBox="0 0 120 120" width=170>`+a.map(([n,v,c])=>{const d=v/t*C,e=`<circle r=40 cx=60 cy=60 fill=none stroke="${c}" stroke-width=18 stroke-dasharray="${d} ${C-d}" stroke-dashoffset="${-o}" transform="rotate(-90 60 60)"/>`;o+=d;return e}).join('')+`</svg><div>`+a.map(([n,v,c])=>`<span style="color:${c}">●</span> ${n} ${v} &nbsp;`).join('')+`</div>`}
+const tbl=(h,r)=>`<div class=tw><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.join('')}</table></div>`;
+function ttable(a,full){if(!a.length)return'<p class=m>No trades match.</p>';
+const R=t=>`<tr class=cl data-go="trade/${t.id}"><td>${t.date}</td><td><b>${esc(t.asset)}</b></td><td class="${t.dir=='Long'?'g':'r'}">${t.dir}</td>`+(full?`<td>${esc(t.strat)}</td><td>${t.entry}</td><td>${t.exit}</td><td>${t.sl}</td><td>${t.tp||'–'}</td><td>1:${f(t.rr)}</td>`:'')+`<td class="${cls(t.pl)}">${money(t.pl)}</td><td class="${cls(t.R)}">${f(t.R)}R</td><td><span class="pill ${t.res}">${t.res}</span></td>`+(full?`<td>${f(ps(t),1)}</td><td>${t.imgs?.length?'📷':''}</td><td><button data-x=edit data-id=${t.id}>Edit</button> <button class=dng data-x=del data-id=${t.id}>Del</button></td>`:'')+'</tr>';
+return tbl(full?['Date','Asset','Side','Strategy','Entry','Exit','SL','TP','R:R','P/L','R','Result','Psych','Img','']:['Date','Asset','Dir','P/L','R','Result'],a.map(R))}
+/* ---------- views ---------- */
+function dash(){const s=st(S.trades),h=head('Dashboard','Your trading performance at a glance','<button class=pri data-go=add>+ Add trade</button>');if(!s.n)return h+empty();let c=0;
+return h+`<div class=grid>`+[k('Total trades',s.n),k('Win rate',f(s.wr,1)+'%'),k('Total P/L',money(s.pl),cls(s.pl)),k('Profit factor',pfv(s.pf)),k('Winning',s.w,'g'),k('Losing',s.l,'r'),k('Breakeven',s.be),k('Avg R:R','1:'+f(s.rr)),k('Avg win',money(s.aw),'g'),k('Avg loss',money(s.al),'r'),k('Max drawdown',money(-s.dd),'r'),k('Streak',s.sk),k('Best trade',money(s.best),'g'),k('Worst trade',money(s.worst),'r')].join('')+`</div>`+card('Equity curve',line(s.a.map(t=>c+=t.pl)))+`<div class="grid g2">`+card('Monthly P/L',bars(plBy(s.a,t=>t.date.slice(0,7))))+card('Weekly P/L (week start)',bars(plBy(s.a,wk)))+card('Win / Loss / Breakeven',donut([['Wins',s.w,'#10b981'],['Losses',s.l,'#ef4444'],['BE',s.be,'#64748b']]))+card('Performance by strategy',bars(plBy(s.a,t=>t.strat||'–')))+`</div>`+card('Recent trades',ttable(s.a.slice(-8).reverse()))}
+let IM=[];
+const parseDur=s=>{if(s==null||s==='')return null;s=String(s).trim().toLowerCase().replace(/,/g,'.');if(!s)return null;let mins=0,ok=0;
+const re=/(\d+(?:\.\d+)?)\s*(h|hr|hrs|hour|hours|m|min|mins|minute|minutes|s|sec|secs|second|seconds)?/g;let m;
+while((m=re.exec(s))){const n=+m[1],u=(m[2]||'').slice(0,1);if(u==='h')mins+=n*60;else if(u==='s')mins+=n/60;else mins+=n;ok=1}
+if(!ok){const n=parseFloat(s);if(isFinite(n))return Math.round(n)}
+return ok?Math.round(mins):null};
+const fmtDur=mins=>{if(mins==null||!isFinite(mins))return'—';mins=Math.round(mins);if(mins<60)return mins+'m';const h=Math.floor(mins/60),m=mins%60;return m?h+'h '+m+'m':h+'h'};
+const dur=t=>{if(t.duration&&String(t.duration).trim()){const p=parseDur(t.duration);return p!=null?fmtDur(p):String(t.duration).trim()}
+if(t.durMins!=null)return fmtDur(t.durMins);
+if(!t.time||!t.exitTime)return'—';const d=t.date||today();let a=new Date(d+'T'+t.time),b=new Date(d+'T'+t.exitTime);if(b<a)b.setDate(b.getDate()+1);return fmtDur((b-a)/6e4)};
+const lcH=t=>{const c=calc(t);return`<div class=grid>${[['Risk amount',money(c.risk)],['Risk %',f(c.rpct)+'%'],['Potential reward',money(c.reward)],['Planned R:R','1:'+f(c.rr)],['Actual P/L',money(c.pl)],['P/L %',f(c.pct)+'%'],['R multiple',f(c.R)+'R'],['Result',c.res],['Trade duration',dur(t)]].map(([a,b])=>k(a,b)).join('')}</div>`};
+const thumbs=()=>IM.map((m,i)=>`<div><img class="th big" src="${m.src}"><br><select data-c=${i} style="width:120px;margin-top:4px">${CAT.map(c=>`<option ${c==m.cat?'selected':''}>${c}</option>`).join('')}</select><br><a class=dng data-x=rmimg data-i=${i}>✕ Remove</a></div>`).join('');
+const uploader=t=>card(t,`<select id=icat style="width:auto">${CAT.map(c=>`<option>${c}</option>`).join('')}</select><div class=dz id=dz>Drag &amp; drop, click to browse, or paste with Ctrl+V<br><small>Add as many charts as you want. Category above applies to new uploads; change it per image anytime.</small></div><div id=th class=row style="justify-content:flex-start;margin-top:10px">${thumbs()}</div>`);
+const shrink=fl=>new Promise(r=>{if(fl.size<5e6){const q=new FileReader;q.onload=()=>r(q.result);q.readAsDataURL(fl);return}const i=new Image;i.onload=()=>{const s=Math.min(1,3200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.95))};i.src=URL.createObjectURL(fl)});
+async function addFiles(fs){for(const fl of fs)if(fl.type.startsWith('image/'))IM.push({cat:$('#icat').value,src:await shrink(fl)});$('#th').innerHTML=thumbs()}
+function add(id){const t=id?S.trades.find(x=>x.id==id):{date:today(),bal:S.set.bal,lev:1,mult:'',dir:'Long',market:'Forex',tf:'15m',sess:'London',conf:5,fear:3,greed:3,disc:7,followed:'Yes'};if(!t)return head('Not found','');IM=[...(t.imgs||[])];CAT=CATS;
+const F=(k,l,ty='text',o)=>field(k,l,ty,t[k],o),N=(k,l,r)=>F(k,l,'number','step=any '+(r||''));
+return head(id?'Edit trade':'Add trade','Record details, plan and psychology')+`<form id=tf data-id="${id||''}">`+
+card('Basic information',`<div class=grid>${F('date','Date','date','required')}${F('time','Entry time','time')}${F('exitTime','Exit time','time')}${F('asset','Asset / pair','text','required placeholder="XAUUSD"')}${F('market','Market','sel',MK)}${F('dir','Direction','sel',['Long','Short'])}${F('strat','Setup / strategy','text','list=sl')}<datalist id=sl>${S.strats.map(s=>`<option>${esc(s.name)}`).join('')}</datalist>${F('tf','Timeframe','sel',TFS)}${F('sess','Session','sel',SS)}</div>`)+
+planSel(t)+card('Execution',`<div class=grid>${N('entry','Entry price','required')}${N('exit','Exit price','required')}${N('size','Position size (lots/units)','required')}${N('mult','Contract multiplier (blank = auto)','placeholder=Auto')}${F('lev','Leverage','number')}${N('bal','Account balance')}</div>`)+
+card('Risk management',`<div class=grid>${N('sl','Stop loss','required')}${N('tp','Take profit / target')}${F('duration','Trade duration','text','placeholder="e.g. 45m, 2h 15m, 1h"')}</div><div id=lc style="margin-top:12px">${lcH(t)}</div>`)+
+
+card('Trade result',`<div class="grid g2">${F('followed','Did I follow my plan?','sel',['Yes','No'])}${F('exitReason','Actual exit reason')}${F('mistakes','Mistakes made','area')}${F('lessons','Lessons learned','area')}${F('good','What I did well (good things)','area')}</div>`)+
+card('Trading psychology',`<div class="grid g2">${F('eb','Emotion before')}${F('ed','Emotion during')}${F('ea','Emotion after')}${F('pnotes','Psychology notes','area')}</div><div class=grid style="margin:12px 0">${F('conf','Confidence','range')}${F('fear','Fear','range')}${F('greed','Greed','range')}${F('disc','Discipline','range')}</div><div class=grid>${FL.map(([a,b])=>F(a,b,'chk')).join('')}</div>`)+
+uploader('Chart screenshots')+`<button class=pri>Save trade</button> <button type=button data-go=hist>Cancel</button></form>`}
+let H={q:'',asset:'',strat:'',res:'',dir:'',from:'',to:'',sort:'date'};
+function hfil(){const q=H.q.toLowerCase();let a=S.trades.filter(t=>(!q||[t.asset,t.strat,t.why,t.mistakes,t.lessons,t.pnotes].join(' ').toLowerCase().includes(q))&&(!H.asset||t.asset==H.asset)&&(!H.strat||t.strat==H.strat)&&(!H.res||t.res==H.res)&&(!H.dir||t.dir==H.dir)&&(!H.from||t.date>=H.from)&&(!H.to||t.date<=H.to));
+return H.sort=='pl'?a.sort((x,y)=>y.pl-x.pl):H.sort=='plA'?a.sort((x,y)=>x.pl-y.pl):sorted(a).reverse()}
+function hist(){const u=fn=>[...new Set(S.trades.map(fn).filter(Boolean))],o=(k,l,a)=>`<select data-h=${k}><option value="">${l}</option>${a.map(x=>`<option ${H[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+return head('Trade history','Search, filter and review every trade','<button class=pri data-go=add>+ Add trade</button>')+card('',`<div class=grid><input data-h=q placeholder="Search…" value="${esc(H.q)}">${o('asset','All assets',u(t=>t.asset))}${o('strat','All strategies',u(t=>t.strat))}${o('res','All results',['Win','Loss','BE'])}${o('dir','Long & Short',['Long','Short'])}<input type=date data-h=from value="${H.from}"><input type=date data-h=to value="${H.to}"><select data-h=sort><option value=date>Newest first</option><option value=pl ${H.sort=='pl'?'selected':''}>Highest P/L</option><option value=plA ${H.sort=='plA'?'selected':''}>Lowest P/L</option></select></div>`)+card('',`<div id=tb>${ttable(hfil(),1)}</div>`)}
+function trade(id){const t=S.trades.find(x=>x.id==id);if(!t)return head('Not found','');const kv=a=>`<table>${a.map(([l,v])=>`<tr><td class=m>${l}</td><td style="text-align:right;white-space:normal">${esc(v)||'—'}</td></tr>`).join('')}</table>`,tx=a=>`<div class="grid g2">${a.map(([l,v])=>`<div><small class=m>${l}</small><div style="white-space:pre-wrap">${esc(v)||'—'}</div></div>`).join('')}</div>`;
+return head(`${esc(t.asset)} — ${t.dir}`,`${t.date} ${t.time||''}${t.exitTime?' → '+t.exitTime:''} · ${t.market} · ${esc(t.strat)||'no strategy'}`,`<div><button data-go=hist>Back</button> <button data-x=edit data-id=${t.id}>Edit</button> <button class=dng data-x=del data-id=${t.id}>Delete</button></div>`)+
+`<div class=grid>${k('Net P/L',money(t.pl),cls(t.pl))}${k('R multiple',f(t.R)+'R',cls(t.R))}${k('Result',t.res)}${k('Planned R:R','1:'+f(t.rr))}${k('P/L %',f(t.pct)+'%',cls(t.pct))}${k('Trade duration',dur(t))}${k('Followed plan',t.followed)}</div><div class="grid g2">`+
+card('Execution',kv([['Entry',t.entry],['Exit',t.exit],['Size',t.size],['Multiplier',t.mult||autoMult(t.asset,t.market)],['Leverage',t.lev+'x'],['Balance',money(+t.bal)],['Entry time',t.time],['Exit time',t.exitTime],['Trade duration',dur(t)],['Timeframe',t.tf],['Session',t.sess]]))+card('Risk management',kv([['Stop loss',t.sl],['Take profit',t.tp],['Risk amount',money(t.risk)],['Risk %',f(t.rpct)+'%'],['Potential reward',money(t.reward)],['Exit reason',t.exitReason]]))+`</div>`+
+planCard(t)+card('Trade plan',tx(TXT.map(([a,b])=>[b,t[a]])))+card('Screenshots',t.imgs?.length?`<div class=row style="justify-content:flex-start">${t.imgs.map(m=>`<div><img class="th big" src="${m.src}"><br><small class=m>${m.cat}</small></div>`).join('')}</div>`:'<p class=m>No screenshots.</p>')+
+card('Psychology',`<div class=grid>${k('Confidence',t.conf+'/10')}${k('Discipline',t.disc+'/10')}${k('Fear',t.fear+'/10')}${k('Greed',t.greed+'/10')}${k('Psych score',f(ps(t),1))}</div><p>Before: <b>${esc(t.eb)||'—'}</b> · During: <b>${esc(t.ed)||'—'}</b> · After: <b>${esc(t.ea)||'—'}</b></p><p>${FL.map(([a,b])=>`<span class=pill>${b}: ${t[a]?'Yes':'No'}</span>`).join(' ')}</p>${tx([['Notes',t.pnotes]])}`)+card('Review',tx([['Mistakes',t.mistakes],['Lessons learned',t.lessons],['What I did well',t.good]]))}
+let cm=new Date(),cs='';
+function cal(){const y=cm.getFullYear(),m=cm.getMonth(),fi=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),by={};S.trades.forEach(t=>(by[t.date]??=[]).push(t));let c='';for(let i=0;i<fi;i++)c+='<div></div>';
+for(let d=1;d<=dim;d++){const ds=`${y}-${String(m+1).padStart(2,0)}-${String(d).padStart(2,0)}`,a=by[ds],p=a?a.reduce((s,t)=>s+t.pl,0):0;c+=`<div class="cd ${a?(p>0?'w':p<0?'l':''):''} ${cs==ds?'sel':''}" data-x=day data-d=${ds}>${d}${a?`<div class="${cls(p)}"><b>${f(p)}</b></div>`:''}</div>`}
+const sel=by[cs]||[];return head('Calendar','Green = profit, red = loss, grey = no trades')+`<div class="grid g2"><div class=card><div class=row><button data-x=cm data-n=-1>‹</button><b>${cm.toLocaleString('default',{month:'long',year:'numeric'})}</b><button data-x=cm data-n=1>›</button></div><div class=cal style="margin-top:12px">${DN.map(x=>`<small class=m>${x}</small>`).join('')}${c}</div></div>`+card(cs||'Select a day',sel.length?`<p>Day P/L <b class="${cls(sel.reduce((s,t)=>s+t.pl,0))}">${money(sel.reduce((s,t)=>s+t.pl,0))}</b></p>`+ttable(sel):'<p class=m>Click a day to see its trades.</p>')+`</div>`}
+function ana(){const s=st(S.trades);if(!s.n)return head('Analytics','')+empty();const b=(fn,sortFn)=>{let d=plBy(s.a,fn);return bars(sortFn?d.sort(sortFn):d)},wd=(a,c)=>DN.indexOf(a[0])-DN.indexOf(c[0]);
+const bk=t=>ps(t)<5?'Low (<5)':ps(t)<=7?'Mid (5–7)':'High (>7)',pr=grp(s.a,bk).map(([n,v])=>{const z=st(v);return`<tr><td>${n}</td><td>${z.n}</td><td>${f(z.wr,0)}%</td><td class="${cls(z.pl)}">${money(z.pl)}</td></tr>`}),fo=grp(s.a,t=>t.followed=='Yes'?'Followed plan':'Broke plan').map(([n,v])=>{const z=st(v);return`<tr><td>${n}</td><td>${z.n}</td><td>${f(z.wr,0)}%</td><td class="${cls(z.pl)}">${money(z.pl)}</td></tr>`}),days=plBy(s.a,t=>t.date);
+return head('Analytics','Deep dive into your trading performance')+`<div class=grid>${[k('Win rate',f(s.wr,1)+'%'),k('Profit factor',pfv(s.pf)),k('Expectancy',money(s.ex),cls(s.ex)),k('Avg R multiple',f(s.aR)+'R'),k('Avg win',money(s.aw),'g'),k('Avg loss',money(s.al),'r'),k('Max drawdown',money(-s.dd),'r'),k('Total P/L',money(s.pl),cls(s.pl)),k('Best day',money(Math.max(...days.map(d=>d[1]))),'g'),k('Worst day',money(Math.min(...days.map(d=>d[1]))),'r')].join('')}</div><div class="grid g2">`+card('By asset',b(t=>t.asset))+card('By strategy',b(t=>t.strat||'–'))+card('By session',b(t=>t.sess))+card('By weekday',b(t=>DN[new Date(t.date+'T00:00').getDay()],wd))+card('Long vs Short',b(t=>t.dir))+card('Monthly',b(t=>t.date.slice(0,7)))+card('Psychology score vs performance',tbl(['Psych score','Trades','Win rate','P/L'],pr))+card('Plan discipline vs performance',tbl(['Group','Trades','Win rate','P/L'],fo))+`</div>`}
+function psy(){const a=S.trades;if(!a.length)return head('Psychology','')+empty();const av=x=>f(a.reduce((s,t)=>s+ +t[x],0)/a.length,1),em=grp(a.filter(t=>t.eb),t=>t.eb.trim().toLowerCase()).map(([n,v])=>{const z=st(v);return`<tr><td>${esc(n)}</td><td>${z.n}</td><td>${f(z.wr,0)}%</td><td class="${cls(z.pl)}">${money(z.pl)}</td></tr>`});
+return head('Psychology','How your mindset connects to your results')+`<div class=grid>${k('Avg confidence',av('conf'))}${k('Avg discipline',av('disc'))}${k('Avg fear',av('fear'))}${k('Avg greed',av('greed'))}${k('Avg psych score',f(a.reduce((s,t)=>s+ps(t),0)/a.length,1))}</div><div class="grid g2">`+card('Rule-break flags (trades)',bars(FL.map(([x,l])=>[l,a.filter(t=>t[x]).length]).map(([l,n])=>[l,n]).map(x=>[x[0],x[1]])).replace(/var\(--r\)/g,'var(--g)'))+card('Emotion before trade → results',em.length?tbl(['Emotion','Trades','Win rate','P/L'],em):'<p class=m>Fill “Emotion before” on trades to see patterns.</p>')+`</div>`+card('Recent psychology entries',tbl(['Date','Asset','Before','During','After','Score','Result'],sorted(a).reverse().slice(0,15).map(t=>`<tr class=cl data-go="trade/${t.id}"><td>${t.date}</td><td>${esc(t.asset)}</td><td>${esc(t.eb)}</td><td>${esc(t.ed)}</td><td>${esc(t.ea)}</td><td>${f(ps(t),1)}</td><td><span class="pill ${t.res}">${t.res}</span></td></tr>`)))}
+function strat(id){if(id){const s=id=='new'?{}:S.strats.find(x=>x.id==id);if(!s)return head('Not found','');IM=[...(s.imgs||[])];CAT=CATS;return head(id=='new'?'New strategy':'Edit strategy','')+`<form id=sf data-id="${id=='new'?'':id}">`+card('',`<div class="grid g2">${SF.map(([a,b,c])=>field(a,b,c,s[a])).join('')}</div>`)+uploader('Example screenshots')+`<button class=pri>Save</button> <button type=button data-go=strat>Cancel</button></form>`}
+return head('Strategy library','Define your setups and see how each performs','<button class=pri data-go="strat/new">+ New strategy</button>')+(S.strats.length?S.strats.map(s=>{const z=st(S.trades.filter(t=>t.strat.toLowerCase()==s.name.toLowerCase()));return card(esc(s.name),`<p class=m>${esc(s.desc)}</p><div class=grid>${k('Trades',z.n)}${k('Win rate',f(z.wr,0)+'%')}${k('Total P/L',money(z.pl),cls(z.pl))}${k('Avg R:R','1:'+f(z.rr))}${k('Profit factor',pfv(z.pf))}</div><p>${SF.slice(2).filter(([a])=>s[a]).map(([a,b])=>`<b>${b}:</b> ${esc(s[a])}<br>`).join('')}</p><div class=row style="justify-content:flex-start">${(s.imgs||[]).map(m=>`<img class="th big" src="${m.src}">`).join('')}</div><p><button data-go="strat/${s.id}">Edit</button> <button class=dng data-x=dels data-id=${s.id}>Delete</button></p>`)}).join(''):card('No strategies yet','<p class=m>Create your first strategy.</p>'))}
+function plan(){return head('Trading plan','Your personal rules — edit and save anytime')+`<form id=pf>`+PL.map(([t,fs])=>card(t,`<div class="grid g2">${fs.map(([a,b])=>field(a,b,'area',S.plan[a])).join('')}</div>`)).join('')+`<button class=pri>Save plan</button></form>`}
+function lesManual(){return head('My own journal notes','Write your own daily, weekly or monthly notes')+`<form id=lf>`+card('New entry',`<div class="grid g2">${field('type','Type','sel','Daily',['Daily','Weekly','Monthly'])}${LF.map(([a,b])=>field(a,b,'area')).join('')}</div><br><button class=pri>Add entry</button>`)+`</form>`+[...S.les].reverse().map(l=>card(`${l.type} review · ${l.date}`,LF.filter(([a])=>l[a]).map(([a,b])=>`<p><b>${b}</b><br><span style="white-space:pre-wrap">${esc(l[a])}</span></p>`).join('')+`<a class=dng data-x=dell data-id=${l.id}>Delete</a>`)).join('')}
+let LP={m:'week',o:0};const ld=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,0)}-${String(d.getDate()).padStart(2,0)}`;
+function les(){const n=new Date();let a,b,lb;
+if(LP.m=='week'){a=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7+LP.o*7);b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+6);lb=a.toLocaleDateString()+' – '+b.toLocaleDateString()}
+else{a=new Date(n.getFullYear(),n.getMonth()+LP.o,1);b=new Date(a.getFullYear(),a.getMonth()+1,0);lb=a.toLocaleString('default',{month:'long',year:'numeric'})}
+const T=sorted(S.trades.filter(t=>t.date>=ld(a)&&t.date<=ld(b))),z=st(T);
+const col=(key,title)=>card(title,T.filter(t=>(t[key]||'').trim()).map(t=>`<p><a data-go="trade/${t.id}" style="cursor:pointer"><b>${t.date.slice(5)} ${esc(t.asset)}</b></a> <span class="${cls(t.pl)}">${money(t.pl)}</span><br><span style="white-space:pre-wrap">${esc(t[key])}</span></p>`).join('')||'<p class=m>Nothing recorded in this period.</p>');
+const cnt={};T.forEach(t=>[...new Set((t.mistakes||'').split(/[\n,;.]+/).map(x=>x.trim().toLowerCase()).filter(x=>x.length>2))].forEach(x=>cnt[x]=(cnt[x]||0)+1));
+const rep=Object.entries(cnt).filter(([,c])=>c>1).sort((x,y)=>y[1]-x[1]),fl=FL.map(([x,l])=>[l,T.filter(t=>t[x]).length]).filter(x=>x[1]);
+const bt=(m,l)=>`<button data-x=lpm data-m=${m} class="${LP.m==m?'pri':''}">${l}</button>`;
+return head('Lessons & improvements','Automatic review built from your trades')+card('',`<div class=row><div>${bt('week','Weekly')} ${bt('month','Monthly')}</div><div><button data-x=lpo data-n=-1>‹</button> <b>${lb}</b> <button data-x=lpo data-n=1>›</button> <button data-x=lpo data-n=0>Current</button></div></div>`)+
+(T.length?`<div class=grid>${k('Trades',z.n)}${k('Win rate',f(z.wr,0)+'%')}${k('P/L',money(z.pl),cls(z.pl))}${k('Followed plan',f(T.filter(t=>t.followed=='Yes').length/T.length*100,0)+'%')}</div><div class=grid style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">${col('mistakes','❌ Mistakes')}${col('lessons','📘 What I learned')}${col('good','✅ Good things')}</div>`+card('🔁 Repeated mistakes',(rep.length||fl.length)?`<p>${rep.map(([x,c])=>`<span class=pill>${esc(x)} ×${c}</span>`).join(' ')}</p><p>${fl.map(([l,c])=>`<span class=pill>${l} ×${c}</span>`).join(' ')}</p>`:'<p class=m>No repeated mistakes found. Great!</p>'):card('','<p class=m>No trades in this period.</p>'))+lesManual()}
+const PRE0=['Check economic news','Mark HTF levels & liquidity','Review trading plan','Check mood and sleep','Confirm max risk for today'];
+const keys=o=>o.items?o.items.map((_,i)=>''+i):[['c',o.charting],['e',o.entry],['x',o.exit]].flatMap(([k,a])=>(a||[]).map((_,i)=>k+i));
+const tgt=id=>id=='pre'?S.pre:S.plans.find(q=>q.id==id);
+const keep=()=>{const y=scrollY;go();scrollTo(0,y)};
+const cbtn=id=>`<button class=pb data-x=tick data-id=${id}>✓ Tick all</button> <button class=pb data-x=rst data-id=${id}>↺ Reset checks</button>`;
+const ci=(id,k,on,h,n)=>`<div class="ri ${on?'dn':''}" data-x=chk data-id=${id} data-k=${k}>${n?`<span class=nb>${on?'✓':n}</span>`:`<span class=bx>${on?'✓':''}</span>`}<span>${h}</span></div>`;
+const PS=(q,on)=>[['c','Charting process',q.charting],['e','Entry criteria',q.entry],['x','Exit criteria',q.exit]].map(([k,l,a])=>a?.length?`<h4 class=m style="margin:10px 0 4px">${l}</h4>`+a.map((x,i)=>`<label class=chk><input type=checkbox name="pc_${k}${i}" ${on[k+i]?'checked':''}> ${esc(x)}</label>`).join(''):'').join('');
+function planSel(t){const q=S.plans.find(x=>x.id==t.planId)||(!t.id&&S.plans.find(x=>x.act))||null;
+return card('Plan checklist',`<label class=f><span>Trading plan</span><select name=planId><option value="">None</option>${S.plans.map(x=>`<option value="${x.id}" ${q&&q.id==x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label><div id=pcl>${q?PS(q,t.id?t.pcs||{}:q.chk||{}):'<p class=m>Create a plan on the Edge page to get a checklist here.</p>'}</div>`)}
+const planCard=t=>t.pt?card('Plan checklist — '+esc(t.pn||''),`<p>Checked <b>${t.pc}/${t.pt}</b> (${f(t.pc/t.pt*100,0)}%)</p>${t.pm?.length?`<p class=r>Skipped: ${t.pm.map(esc).join(' · ')}</p>`:'<p class=g>All rules followed ✔</p>'}`):'';
+const DOT={Red:'#ef4444',Yellow:'#eab308',Green:'#10b981',Purple:'#7c5cfc'};
+function edge(id){const p=S.plans.find(x=>x.id==id)||S.plans.find(x=>x.act)||S.plans[0],pre=S.pre;
+const side=`<div class=card><div class=sh style="margin-top:0">My plans <a data-go="edgee/new" style="cursor:pointer;font-size:17px">＋</a></div>`+S.plans.map(x=>`<div class="pl ${p&&x.id==p.id?'sel':''}" data-go="edge/${x.id}"><span class=dot style="background:${DOT[x.color]||DOT.Red}"></span><div><b>${esc(x.name)}</b><br><small class=m>${esc(x.type)}</small></div>${x.act?'<span class=ab>Active</span>':''}</div>`).join('')+(S.plans.length?'':'<p class=m>No plans yet.</p>')+`</div>`;
+const routine=`<div class=card><div class=row><div class=sh style="margin:0">🌅 Pre-market routine</div><div>${cbtn('pre')}</div></div><div style="margin-top:8px">`+pre.items.map((x,i)=>ci('pre',i,pre.chk?.[i],esc(x),0)).join('')+`</div><details style="margin-top:10px"><summary class=m style="cursor:pointer">Edit routine (one item per line)</summary><form id=rf style="margin-top:8px"><textarea name=items rows=5>${esc(pre.items.join('\n'))}</textarea><br><br><button class=pri>Save routine</button></form></details></div>`;
+let main;if(!p)main=card('No plans yet','<p class=m>Create your first plan: charting process, entry criteria, entry models, trade management, exit criteria and notes.</p><button class=pri data-go="edgee/new">+ New plan</button>');
+else{const T=S.trades.filter(t=>t.planId==p.id),z=st(T),W=T.filter(t=>t.pt),cmp=W.length?f(W.reduce((s,t)=>s+t.pc/t.pt,0)/W.length*100,2)+'%':'–',R=p.risk||{},
+sec=(c,l,ic,a)=>a?.length?(n=>`<div class=sh>${ic} ${l} <span class="pill ${n==a.length?'Win':''}" style="margin-left:6px">${n}/${a.length}</span></div>`)(a.filter((_,i)=>p.chk?.[c+i]).length)+a.map((x,i)=>ci(p.id,c+i,p.chk?.[c+i],esc(x),c=='c'?i+1:0)).join(''):'',
+tx=(l,ic,v)=>v?`<div class=sh>${ic} ${l}</div><div style="white-space:pre-wrap">${esc(v)}</div>`:'',
+im=(l,fn)=>{const a=(p.imgs||[]).filter(fn);return a.length?`<div><small class=m>${l}</small><div class=fr>${a.map(m=>`<img class=th src="${m.src}">`).join('')}</div></div>`:'<div></div>'},
+rk=(v,l)=>v?`<div><b>${v}</b><i>${l}</i></div>`:'',
+left=`<div class=row><div style="display:flex;gap:10px;align-items:center"><span class=dot style="background:${DOT[p.color]||DOT.Red};width:10px;height:10px"></span><h2 style="margin:0">${esc(p.name)}</h2></div><div><button class=dng data-x=delp data-id=${p.id} title=Delete>🗑</button> <button data-x=dup data-id=${p.id} title=Copy>⧉</button> <button data-go="edgee/${p.id}">✎ Edit</button></div></div><div class=abar style="margin:16px 0"><span class="sw ${p.act?'on':''}" data-x=act data-id=${p.id}></span><b>Active</b><span style="margin-left:auto">${cbtn(p.id)}</span></div><small class=m>Plan Type</small><div><b>${esc(p.type)||'—'}</b></div>`+sec('c','Charting process','▥',p.charting)+sec('e','Entry criteria','☑',p.entry)+(p.imgs?.length?`<div class=sh>▣ Entry models</div><div class=grid style="grid-template-columns:1fr 1fr">${im('Setup screenshot',m=>m.cat=='Setup screenshot')}${im('Entry examples',m=>m.cat!='Setup screenshot')}</div>`:'')+tx('Trade management rules','≡',p.mgmt)+sec('x','Exit criteria','☐',p.exit)+tx('Trading notes','✎',p.notes),
+right=`<div class=pc2 style="background:var(--epl)"><small>Plan stats</small><div class=st><div><b>${z.n}</b><i>Trades taken</i></div><div><b>${f(z.wr,2)}%</b><i>Win rate</i></div><div><b class="${cls(z.pl)}">${money(z.pl)}</b><i>Net PnL</i></div><div><b>${cmp}</b><i>Compliance</i></div></div></div>`+(Object.values(R).some(Boolean)?`<div class=pc2 style="background:var(--epk)"><small>Risk controls</small><div class=st>${rk(R.n,'Max trades per day')}${rk(R.loss&&money(+R.loss),'Max daily loss')}${rk(R.profit&&money(+R.profit),'Max daily profit')}${rk(R.pct&&R.pct+'%','Risk per trade')}</div></div>`:'')+(R.from?`<div class=card><small class=m>TRADING WINDOW</small><div style="margin-top:6px"><b>${R.from} – ${R.to||''}</b></div></div>`:'');
+main=`<div class=card><div class=two><div>${left}</div><div>${right}</div></div></div>`}
+return`<div class=edp>`+head('Edge','Build and refine your trading playbooks — your rules, biases, and edge in one place.','<button class=pb data-go="edgee/new">＋ New plan</button>')+routine+`<div class=eg><div>${side}</div><div>${main}</div></div></div>`}
+function edgee(id){const p=id=='new'?{}:S.plans.find(x=>x.id==id);if(!p)return head('Not found','');IM=[...(p.imgs||[])];CAT=['Setup screenshot','Entry example'];const R=p.risk||{},L=a=>(a||[]).join('\n');
+return head(id=='new'?'New plan':'Edit plan','One item per line. Each line becomes a checklist item.')+`<form id=ef data-id="${id=='new'?'':id}">`+card('',`<div class="grid g2">${field('name','Plan name','text',p.name,'required')}${field('type','Plan type (e.g. Liquidity sweep)','text',p.type)}${field('color','Plan colour','sel',p.color||'Red',['Red','Yellow','Green','Purple'])}</div>`)+card('Checklists & rules',`<div class="grid g2">${field('charting','Charting process','area',L(p.charting),6)}${field('entry','Entry criteria','area',L(p.entry),6)}${field('exit','Exit criteria','area',L(p.exit),6)}${field('mgmt','Trade management rules','area',p.mgmt)}${field('notes','Trading notes','area',p.notes)}</div>`)+card('Risk controls',`<div class=grid>${field('rn','Max trades per day','number',R.n)}${field('rl','Max daily loss','number',R.loss)}${field('rp','Max daily profit','number',R.profit)}${field('rr','Risk per trade %','number',R.pct,'step=any')}${field('rf','Trading window from','time',R.from)}${field('rt','to','time',R.to)}</div>`)+uploader('Entry models (setup screenshot & examples)')+`<button class=pri>Save plan</button> <button type=button data-go="edge${id=='new'?'':'/'+id}">Cancel</button></form>`}
+function set(){return head('Settings','Appearance, currency, backup')+card('Preferences',`<div class=grid><label class=f><span>Theme</span><select data-s=theme><option value=dark ${S.set.theme=='dark'?'selected':''}>Dark</option><option value=light ${S.set.theme=='light'?'selected':''}>Light</option></select></label><label class=f><span>Currency symbol</span><input data-s=cur value="${esc(S.set.cur)}" maxlength=3></label><label class=f><span>Default account balance</span><input data-s=bal type=number value="${S.set.bal}"></label></div>`)+cloud()+card('Your data (stored in this browser)',`<p class=m>Data lives in this browser only. Export a backup regularly.</p><button data-x=recalc>Recalculate all trades (auto multiplier)</button> <button class=pri data-x=exp>Export backup</button> <button data-x=imp>Import backup</button> <button class=dng data-x=wipe>Delete all data</button>`)}
+/* ---------- cloud sync (Supabase) ---------- */
+const LK={t:'trades',s:'strats',l:'les'},pObj=()=>({id:'plan',plan:S.plan,set:{cur:S.set.cur,bal:S.set.bal}});
+const h=o=>{const j=JSON.stringify(o);let a=5381;for(let i=0;i<j.length;i++)a=(a*33^j.charCodeAt(i))|0;return a+':'+j.length};
+const msg=t=>{SM=t;const e=$('#sm');if(e)e.textContent=t};
+async function cloudInit(){if(!SB_URL||!window.supabase)return;sb=supabase.createClient(SB_URL,SB_KEY);user=(await sb.auth.getSession()).data.session?.user||null;if(user)sync()}
+async function sync(){if(!sb||!user||busy)return;busy=1;try{msg('Syncing…');S.meta??={};const now=Date.now(),loc={};
+[...S.trades.map(o=>['t',o]),...S.strats.map(o=>['s',o]),...S.les.map(o=>['l',o]),['p',pObj()]].forEach(([k,o])=>{loc[o.id]=[k,o];const m=S.meta[o.id]??={};const x=h(o);if(m.h!=x){m.h=x;m.u=now;m.d=0}});
+for(const id in S.meta)if(!loc[id]&&!S.meta[id].d)S.meta[id]={h:'',u:now,d:1};
+let rem=[];for(let p=0;;p++){const{data,error}=await sb.from('recs').select('id,kind,u,deleted').range(p*1000,p*1000+999);if(error)throw error;rem.push(...data);if(data.length<1000)break}
+const rm={};rem.forEach(r=>rm[r.id]=r);
+for(const id in S.meta){const m=S.meta[id],r=rm[id];if(!r||m.u>r.u){const l=loc[id],{error}=await sb.from('recs').upsert({user_id:user.id,id,kind:l?l[0]:'x',data:m.d?null:l[1],u:m.u,deleted:!!m.d});if(error)throw error}}
+let ch=0;for(const r of rem){const m=S.meta[r.id];if(m&&r.u<=m.u)continue;let d=null;if(!r.deleted){const x=await sb.from('recs').select('data').eq('id',r.id).single();if(x.error)throw x.error;d=x.data.data}
+Object.values(LK).forEach(a=>S[a]=S[a].filter(o=>o.id!=r.id));
+if(d){if(r.kind=='p'){S.plan=d.plan||{};S.set.cur=d.set?.cur||S.set.cur;S.set.bal=d.set?.bal??S.set.bal}else S[LK[r.kind]].push(d)}
+S.meta[r.id]={h:d?h(r.kind=='p'?pObj():d):'',u:r.u,d:d?0:1};ch=1}
+saveLocal();msg('Synced '+new Date().toLocaleTimeString());if(ch&&!$('#tf,#sf,#lf'))go()}catch(e){msg('Sync error: '+(e.message||e))}busy=0}
+const cloud=()=>card('Cloud sync (phone + PC)',!SB_URL?'<p class=m>Not set up. Paste your Supabase URL and key at the top of index.html.</p>':user?`<p>Signed in as <b>${esc(user.email)}</b> · <span class=m id=sm>${esc(SM)}</span></p><button class=pri data-x=sync>Sync now</button> <button data-x=lo>Log out</button>`:`<div class=grid><input id=em type=email placeholder=Email><input id=pw type=password placeholder="Password (min 6 characters)"></div><br><button class=pri data-x=li>Log in</button> <button data-x=su>Sign up</button>`);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+/* ---------- app ---------- */
+const NAV=[['dash','Dashboard'],['add','Add Trade'],['edge','Edge'],['hist','Trade History'],['cal','Calendar'],['ana','Analytics'],['strat','Strategy Library'],['les','Lessons'],['set','Settings']];
+$('#nav').innerHTML='<div class=lg>📈 TradeJournal</div>'+NAV.map(([p,l])=>`<a data-p=${p} data-go=${p}>${l}</a>`).join('')+'<a data-x=theme style="margin-top:auto">◐ Dark / Light</a>';
+function go(){const[p='dash',id]=location.hash.slice(2).split('/'),V={dash,add:()=>add(id),hist,cal,ana,psy,strat:()=>strat(id),plan,les,set,trade:()=>trade(id),edge:()=>edge(id),edgee:()=>edgee(id)};document.documentElement.dataset.t=S.set.theme;S.plans??=[];S.pre??={items:PRE0,chk:{}};
+$('#v').innerHTML=(V[p]||dash)();document.querySelectorAll('aside a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p==(p=='trade'?'hist':p=='edgee'?'edge':p)));$('#nav').classList.remove('o');scrollTo(0,0)}
+addEventListener('hashchange',go);
+document.addEventListener('click',e=>{if(e.target.closest('#dz'))return $('#fi').click();if(e.target.matches('img.th')){$('#lb img').src=e.target.src;$('#lb').style.display='grid';return}
+const x=e.target.closest('[data-x],[data-go]');if(!x)return;const d=x.dataset;if(d.go){location.hash='#/'+d.go;return}
+const del=(m,fn)=>{if(confirm(m)){fn();save();go()}};
+({menu:()=>$('#nav').classList.toggle('o'),lb:()=>$('#lb').style.display='none',
+theme:()=>{S.set.theme=S.set.theme=='dark'?'light':'dark';save();go()},
+edit:()=>location.hash='#/add/'+d.id,
+del:()=>del('Delete this trade?',()=>{S.trades=S.trades.filter(t=>t.id!=d.id);location.hash='#/hist'}),
+dels:()=>del('Delete this strategy?',()=>S.strats=S.strats.filter(t=>t.id!=d.id)),
+dell:()=>del('Delete this entry?',()=>S.les=S.les.filter(t=>t.id!=d.id)),
+rmimg:()=>{IM.splice(d.i,1);$('#th').innerHTML=thumbs()},
+day:()=>{cs=d.d;go()},cm:()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+ +d.n,1);go()},
+exp:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='tradejournal-backup-'+today()+'.json';a.click()},
+imp:()=>$('#imp').click(),
+sync:()=>sync(),lo:async()=>{await sb.auth.signOut();user=null;go()},
+li:async()=>{const{error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});if(error)return alert(error.message);user=(await sb.auth.getUser()).data.user;go();sync()},
+su:async()=>{const{data,error}=await sb.auth.signUp({email:$('#em').value.trim(),password:$('#pw').value});if(error)return alert(error.message);if(!data.session)return alert('Check your email to confirm your account, then log in.');user=data.user;go();sync()},
+lpm:()=>{LP.m=d.m;LP.o=0;go()},lpo:()=>{LP.o=+d.n?LP.o+ +d.n:0;go()},
+chk:()=>{const o=tgt(d.id);o.chk??={};o.chk[d.k]=!o.chk[d.k];save();keep()},
+tick:()=>{const o=tgt(d.id);o.chk=Object.fromEntries(keys(o).map(k=>[k,1]));save();keep()},
+rst:()=>{tgt(d.id).chk={};save();keep()},
+act:()=>{S.plans.forEach(q=>q.act=q.id==d.id?!q.act:false);save();keep()},
+dup:()=>{const c=JSON.parse(JSON.stringify(tgt(d.id)));c.id=uid();c.name+=' (copy)';c.act=false;c.chk={};S.plans.push(c);save();location.hash='#/edge/'+c.id},
+delp:()=>del('Delete this plan?',()=>{S.plans=S.plans.filter(q=>q.id!=d.id);location.hash='#/edge'}),
+recalc:()=>del('Recalculate every trade with automatic multipliers?',()=>S.trades=S.trades.map(t=>{t.mult='';if(CRY.test(String(t.asset).toUpperCase()))t.market='Crypto';return{...t,...calc(t)}})),
+wipe:()=>del('Delete ALL journal data? If cloud sync is on, it will also be deleted from the cloud. This cannot be undone.',()=>{S={trades:[],strats:[],plan:{},les:[],set:S.set}})}[d.x]||(()=>{}))()});
+document.addEventListener('input',e=>{const t=e.target;if(t.type=='range')t.closest('label').querySelector('b').textContent=t.value;
+if(t.closest('#tf')&&t.type!='range')$('#lc').innerHTML=lcH(rd(t.form));
+if(t.dataset.h!=null){H[t.dataset.h]=t.value;$('#tb').innerHTML=ttable(hfil(),1)}
+if(t.dataset.s){S.set[t.dataset.s]=t.value;save();if(t.dataset.s=='theme')go()}});
+document.addEventListener('paste',e=>{if(!$('#dz'))return;const fs=[...e.clipboardData.files].filter(x=>x.type.startsWith('image/'));if(fs.length){e.preventDefault();addFiles(fs)}});
+document.addEventListener('change',async e=>{if(e.target.name=='planId'){const q=S.plans.find(x=>x.id==e.target.value);$('#pcl').innerHTML=q?PS(q,q.chk||{}):''}
+if(e.target.dataset.c!=null)IM[+e.target.dataset.c].cat=e.target.value;if(e.target.id=='fi'){await addFiles(e.target.files);e.target.value=''}
+if(e.target.id=='imp'){try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.trades))throw 0;S=j;S.strats??=[];S.plan??={};S.les??=[];S.set??={theme:'dark',cur:'$',bal:''};save();go()}catch{alert('Invalid backup file')}}});
+document.addEventListener('dragover',e=>{if(e.target.closest('#dz')){e.preventDefault();$('#dz').classList.add('ov')}});
+document.addEventListener('dragleave',e=>{if(e.target.closest('#dz'))$('#dz').classList.remove('ov')});
+document.addEventListener('drop',e=>{if(e.target.closest('#dz')){e.preventDefault();$('#dz').classList.remove('ov');addFiles(e.dataTransfer.files)}});
+document.addEventListener('submit',e=>{e.preventDefault();const fm=e.target,o=rd(fm),id=fm.dataset.id;
+if(fm.id=='tf'){if(!o.date||!o.asset.trim()||!(+o.entry)||!(+o.exit)||!(+o.size)||!(+o.sl))return alert('Please fill date, asset, entry, exit, position size and stop loss.');
+const pl=S.plans.find(x=>x.id==o.planId),pcs={};Object.keys(o).filter(k=>k.startsWith('pc_')).forEach(k=>{pcs[k.slice(3)]=o[k];delete o[k]});
+let pt=0,pc=0,pm=[];if(pl)[['c',pl.charting],['e',pl.entry],['x',pl.exit]].forEach(([k,a])=>(a||[]).forEach((x,i)=>{pt++;pcs[k+i]?pc++:pm.push(x)}));
+if('planId' in o)o.mistakes=(o.mistakes||'').split('\n').filter(l=>!l.startsWith('Skipped rule:')).concat(pm.map(x=>'Skipped rule: '+x)).join('\n').trim();
+let dMins=parseDur(o.duration);if(dMins==null&&o.time&&o.exitTime){const d=o.date||today();let a=new Date(d+'T'+o.time),b=new Date(d+'T'+o.exitTime);if(b<a)b.setDate(b.getDate()+1);dMins=Math.round((b-a)/6e4)}
+const t={...(S.trades.find(x=>x.id==id)||{id:uid()}),...o,asset:o.asset.trim().toUpperCase(),strat:o.strat.trim(),...calc(o),durMins:dMins,...('planId' in o?{pcs,pc,pt,pm,pn:pl?pl.name:''}:{}),imgs:[...IM]};S.trades=S.trades.filter(x=>x.id!=t.id).concat(t);if(pl&&!id)pl.chk={};save();location.hash='#/trade/'+t.id}
+else if(fm.id=='sf'){if(!o.name.trim())return alert('Strategy name is required.');const s={...(S.strats.find(x=>x.id==id)||{id:uid()}),...o,imgs:[...IM]};S.strats=S.strats.filter(x=>x.id!=s.id).concat(s);save();location.hash='#/strat'}
+else if(fm.id=='pf'){S.plan=o;save();alert('Plan saved ✔')}
+else if(fm.id=='lf'){S.les.push({id:uid(),date:today(),...o});save();go()}
+else if(fm.id=='rf'){S.pre={items:o.items.split('\n').map(x=>x.trim()).filter(Boolean),chk:{}};save();go()}
+else if(fm.id=='ef'){if(!o.name.trim())return alert('Plan name is required.');const L=x=>x.split('\n').map(y=>y.trim()).filter(Boolean),old=S.plans.find(x=>x.id==id)||{},q={...old,id:old.id||uid(),name:o.name.trim(),type:o.type,color:o.color,charting:L(o.charting),entry:L(o.entry),exit:L(o.exit),mgmt:o.mgmt,notes:o.notes,risk:{n:o.rn,loss:o.rl,profit:o.rp,pct:o.rr,from:o.rf,to:o.rt},imgs:[...IM],chk:{},act:old.act??!S.plans.length},i=S.plans.findIndex(x=>x.id==q.id);i<0?S.plans.push(q):S.plans[i]=q;save();location.hash='#/edge/'+q.id}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#lb').style.display='none'});
+load().then(()=>{go();cloudInit()});
+</script><script>
+/* ===== PLAN ALERTS ON DASHBOARD (added) ===== */
+(()=>{
+const st0=document.createElement('style');st0.textContent='.pal{border-left:4px solid var(--g)}.pal.bad{border-left-color:var(--r)}.pal.warn{border-left-color:#eab308}.pal ul{margin:0;padding:0;list-style:none}.pal li{padding:8px 10px;border-radius:8px;margin-bottom:6px;background:var(--i);display:flex;gap:8px;align-items:flex-start}.pal li.bad{background:#ef444422}.pal li.warn{background:#eab30822}.pal li small{color:var(--m);display:block}';document.head.appendChild(st0);
+const num=v=>{const m=String(v??'').match(/(\d+(?:[.,]\d+)?)\s*(%)?/);return m?{v:+m[1].replace(',','.'),p:!!m[2]}:null};
+const bal=()=>+S.set.bal||0;
+const cnt=v=>{const n=num(v);return n&&!n.p&&n.v>0?Math.floor(n.v):null};
+const amtT=v=>{const n=num(v);if(!n||!n.v)return null;return n.p?(bal()?bal()*n.v/100:null):n.v};
+const rl=(v,fp)=>{const n=num(v);if(!n||!n.v)return null;return(fp||n.p)?{pct:n.v}:{amt:n.v}};
+function limits(){const L=[],ap=S.plans.find(x=>x.act),R=ap?.risk||{};
+if(ap)L.push({src:'Edge plan "'+ap.name+'"',n:cnt(R.n),loss:+R.loss>0?+R.loss:null,profit:+R.profit>0?+R.profit:null,rp:rl(R.pct,1),from:R.from,to:R.to});
+const P=S.plan||{};L.push({src:'Trading Plan',n:cnt(P.rn),loss:amtT(P.rd),wloss:amtT(P.rw),cons:cnt(P.rc),rp:rl(P.rt)});
+return L.filter(l=>Object.keys(l).some(k=>k!='src'&&l[k]))}
+const lcl=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const sum=a=>a.reduce((s,t)=>s+(+t.pl||0),0);
+function alerts(){const A=[],add=(lv,t,d)=>A.push({lv,t,d}),td=today(),T=S.trades.filter(t=>t.date==td),
+d0=new Date(td+'T00:00');d0.setDate(d0.getDate()-(d0.getDay()+6)%7);const ws=lcl(d0),W=S.trades.filter(t=>t.date>=ws&&t.date<=td),L=limits();
+let cl=0;const srt=sorted(S.trades).filter(t=>t.res!='BE');for(let i=srt.length-1;i>=0&&srt[i].res=='Loss';i--)cl++;
+L.forEach(l=>{const w=l.src;
+if(l.n){if(T.length>l.n)add('bad','Overtrading: '+T.length+' trades today (max '+l.n+')',w);else if(T.length==l.n)add('warn','Daily trade limit reached ('+l.n+'). Stop trading for today.',w)}
+const dl=-sum(T);if(l.loss&&dl>0){if(dl>l.loss)add('bad','Daily loss limit exceeded: '+money(-dl)+' (max '+money(-l.loss)+')',w);else if(dl>=l.loss*.8)add('warn','Close to daily loss limit: '+money(-dl)+' of '+money(-l.loss),w)}
+if(l.profit&&sum(T)>=l.profit)add('warn','Daily profit target reached ('+money(sum(T))+'). Consider stopping.',w);
+const wl=-sum(W);if(l.wloss&&wl>0){if(wl>l.wloss)add('bad','Weekly loss limit exceeded: '+money(-wl)+' (max '+money(-l.wloss)+')',w);else if(wl>=l.wloss*.8)add('warn','Close to weekly loss limit: '+money(-wl)+' of '+money(-l.wloss),w)}
+if(l.cons&&cl>=l.cons){if(cl>l.cons)add('bad','Max consecutive losses exceeded: '+cl+' in a row (max '+l.cons+')',w);else add('warn','Max consecutive losses reached: '+cl+' in a row. Take a break.',w)}
+if(l.rp){const v=T.filter(t=>{const rp=+t.rpct>0?+t.rpct:(bal()&&+t.risk?t.risk/bal()*100:0);return l.rp.pct?rp>l.rp.pct:+t.risk>l.rp.amt});
+if(v.length)add('bad','Risk per trade exceeded on '+v.length+' trade(s): '+v.map(t=>esc(t.asset)).join(', ')+' (max '+(l.rp.pct?l.rp.pct+'%':money(l.rp.amt))+')',w)}
+if(l.from){const a=l.from,b=l.to||'23:59',v=T.filter(t=>t.time&&(a<=b?(t.time<a||t.time>b):(t.time<a&&t.time>b)));
+if(v.length)add('warn',v.length+' trade(s) outside your trading window '+a+' – '+b+': '+v.map(t=>esc(t.asset)).join(', '),w)}});
+const ov=T.filter(t=>t.over);if(ov.length)add('bad','Overtrading flagged on '+ov.length+' trade(s) today','Psychology flags');
+const fl=FL.filter(([x])=>x!='over').map(([x,n])=>[n,T.filter(t=>t[x]).length]).filter(a=>a[1]);if(fl.length)add('warn','Rule-break flags today: '+fl.map(a=>a[0]+' ×'+a[1]).join(', '),'Psychology flags');
+const sk=T.filter(t=>t.pm&&t.pm.length);if(sk.length)add('warn','Skipped plan checklist rules on '+sk.length+' trade(s) today','Plan checklist');
+const bad=A.some(a=>a.lv=='bad');
+if(!A.length)return L.length?'<div class="card pal"><h3>✔ Plan alerts</h3><p class=m style="margin:0">You are within your trading plan limits today.</p></div>':'<div class="card pal"><h3>Plan alerts</h3><p class=m style="margin:0">Set limits in <a data-go=edge style="color:var(--g);cursor:pointer">Edge → Risk controls</a> or the <a data-go=plan style="color:var(--g);cursor:pointer">Trading Plan</a> page to get alerts here.</p></div>';
+return'<div class="card pal '+(bad?'bad':'warn')+'"><h3>'+(bad?'🚨':'⚠')+' Plan alerts · today</h3><ul>'+A.sort((x,y)=>(y.lv=='bad')-(x.lv=='bad')).map(a=>'<li class="'+a.lv+'"><span>'+(a.lv=='bad'?'🔴':'🟡')+'</span><div><b>'+a.t+'</b><small>'+esc(a.d)+'</small></div></li>').join('')+'</ul></div>'}
+const od=dash;dash=function(){let h=od();try{const a=alerts(),i=h.indexOf('<div class=grid>');if(a&&i>=0)h=h.slice(0,i)+a+h.slice(i)}catch(e){console.error(e)}return h};
+})();
+</script>
+</body></html>
